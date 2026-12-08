@@ -24,7 +24,7 @@ export function Toolbar({ devices, selected, onSelect, onRefresh, onConnect, ver
         <option value="" disabled>选择设备…</option>
         {devices.map(d => (
           <option key={d.serial} value={d.serial}>
-            {d.model || d.serial} · {d.transport} · {d.state}
+            {[d.model, d.serial, d.transport, d.state].filter(Boolean).join(" · ")}
           </option>
         ))}
       </select>
